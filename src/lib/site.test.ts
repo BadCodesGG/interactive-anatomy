@@ -3,7 +3,7 @@ import { metadata as layout } from "@/app/layout";
 import { metadata as body } from "@/app/body/page";
 import { metadata as brain } from "@/app/brain/page";
 import { metadata as home } from "@/app/page";
-import { OG_IMAGE, SITE_NAME, SITE_TITLE, SITE_URL, pageMetadata, shareTitle } from "./site";
+import { OG_IMAGE, PAGE_PATHS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, pageMetadata, shareTitle } from "./site";
 
 // next/font only works inside Next's compiler; the layout's metadata does not need it.
 vi.mock("next/font/google", () => ({ Cormorant_Garamond: () => ({ variable: "" }), EB_Garamond: () => ({ variable: "" }) }));
@@ -15,6 +15,10 @@ const routes = [
 ];
 
 describe("site", () => {
+  it("checks the metadata of every page the sitemap lists", () => {
+    expect(routes.map((r) => r.path).sort()).toEqual([...PAGE_PATHS].sort());
+  });
+
   it("SITE_URL is the https custom domain", () => {
     expect(SITE_URL).toBe("https://anatomy.badcodes.dev");
     expect(String(layout.metadataBase)).toBe(`${SITE_URL}/`);
@@ -41,9 +45,17 @@ describe("site", () => {
     expect(shareTitle("T", "/x")).toBe(`T | ${SITE_NAME}`);
   });
 
-  it("the home page keeps the title it had before, brand included", () => {
-    expect(home.title).toBe("Anatomy, exploded | Interactive");
+  it("the home page title carries the brand line, the searched phrase and the suffix", () => {
+    expect(home.title).toBe("Anatomy, exploded · 3D human anatomy | Interactive");
+    expect(home.title).toContain("3D human anatomy");
     expect(SITE_TITLE).toBe(home.title);
+  });
+
+  it("the layout's own card matches the home page's title and description", () => {
+    expect(layout.openGraph?.title).toBe(SITE_TITLE);
+    expect(layout.twitter?.title).toBe(SITE_TITLE);
+    expect(layout.openGraph?.description).toBe(SITE_DESCRIPTION);
+    expect(layout.twitter?.description).toBe(SITE_DESCRIPTION);
   });
 
   describe.each(routes)("$name", ({ path, metadata }) => {

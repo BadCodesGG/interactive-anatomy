@@ -3,7 +3,8 @@ import { Cormorant_Garamond, EB_Garamond } from "next/font/google";
 import Link from "next/link";
 import { changeNotice, credits, educationalDisclaimer, textNotice } from "@/data/credits";
 import { ThemeToggle, themeScript } from "@/engine/explode";
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { serializeJsonLd, siteJsonLd } from "@/lib/json-ld";
+import { OG_IMAGE, SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Anatomy Atlas type: Cormorant for titles and every label on the plate, EB Garamond for reading.
@@ -55,6 +56,7 @@ export default function RootLayout({
       <head>
         {/* Sets data-theme before first paint, so a dark visitor never sees the light plate flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }} />
       </head>
       <body className="flex min-h-full flex-col">
         {/* Base UI portals mount on <body>, outside this stacking context, so popups sit above the app. */}
@@ -63,7 +65,7 @@ export default function RootLayout({
             {/* Header, page and footer share one box: max-w-6xl with the page's own padding, so their content edges line up. */}
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
               <Link href="/" className="font-display text-xl font-semibold text-ink underline-offset-4 hover:text-accent hover:underline">
-                Anatomy, exploded
+                {SITE_BRAND}
               </Link>
               <ThemeToggle />
             </div>
