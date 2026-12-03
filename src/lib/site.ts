@@ -6,8 +6,19 @@ export const SITE_URL = "https://anatomy.badcodes.dev";
 /** The brand every route's title ends with, shared with the f1 and pc sites. */
 export const SITE_NAME = "Interactive";
 
-/** The home page's title. The root page is not run through the layout's template, so it is spelled out. */
-export const SITE_TITLE = `Anatomy, exploded | ${SITE_NAME}`;
+/**
+ * The home page's title. The root page is not run through the layout's template, so it is spelled out.
+ * "3D human anatomy" is the phrase people search for; the brand line and the suffix stay as they were.
+ */
+export const SITE_TITLE = `Anatomy, exploded · 3D human anatomy | ${SITE_NAME}`;
+
+/** Every indexable page route. The sitemap lists these; `src/app/seo.test.ts` checks it against the `page.tsx` files. */
+export const PAGE_PATHS = ["/", "/brain", "/body"] as const;
+
+/** An absolute URL on the production domain for a site path. */
+export function siteUrl(path: string): string {
+  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+}
 
 export const SITE_DESCRIPTION =
   "Interactive exploded views of the human brain and body: pull them apart in 3D, pick any part, and read what it does and why it matters.";

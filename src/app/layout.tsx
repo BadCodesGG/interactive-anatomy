@@ -3,6 +3,7 @@ import { Cormorant_Garamond, EB_Garamond } from "next/font/google";
 import Link from "next/link";
 import { changeNotice, credits, educationalDisclaimer, textNotice } from "@/data/credits";
 import { ThemeToggle, themeScript } from "@/engine/explode";
+import { serializeJsonLd, siteJsonLd } from "@/lib/json-ld";
 import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
       <head>
         {/* Sets data-theme before first paint, so a dark visitor never sees the light plate flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }} />
       </head>
       <body className="flex min-h-full flex-col">
         {/* Base UI portals mount on <body>, outside this stacking context, so popups sit above the app. */}
