@@ -4,7 +4,7 @@ import Link from "next/link";
 import { changeNotice, credits, educationalDisclaimer, textNotice } from "@/data/credits";
 import { ThemeToggle, themeScript } from "@/engine/explode";
 import { serializeJsonLd, siteJsonLd } from "@/lib/json-ld";
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Anatomy Atlas type: Cormorant for titles and every label on the plate, EB Garamond for reading.
@@ -65,7 +65,7 @@ export default function RootLayout({
             {/* Header, page and footer share one box: max-w-6xl with the page's own padding, so their content edges line up. */}
             <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
               <Link href="/" className="font-display text-xl font-semibold text-ink underline-offset-4 hover:text-accent hover:underline">
-                Anatomy, exploded
+                {SITE_BRAND}
               </Link>
               <ThemeToggle />
             </div>

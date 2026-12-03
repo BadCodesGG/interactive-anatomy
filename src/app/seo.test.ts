@@ -9,10 +9,13 @@ import sitemap from "./sitemap";
 
 const appDir = path.dirname(fileURLToPath(import.meta.url));
 
-/** Every route with a page.tsx under src/app, as a URL path. */
+/** Every route with a page.tsx under src/app, as a URL path. A route group, `(name)`, adds no segment. */
 function pageRoutes(dir = appDir, prefix = ""): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    if (entry.isDirectory()) return pageRoutes(path.join(dir, entry.name), `${prefix}/${entry.name}`);
+    if (entry.isDirectory()) {
+      const segment = /^\(.*\)$/.test(entry.name) ? "" : `/${entry.name}`;
+      return pageRoutes(path.join(dir, entry.name), `${prefix}${segment}`);
+    }
     return entry.name === "page.tsx" ? [prefix || "/"] : [];
   });
 }
@@ -52,7 +55,7 @@ describe("JSON-LD", () => {
       applicationCategory: "EducationalApplication",
       operatingSystem: "Any (web browser)",
     });
-    expect(siteJsonLd.name.length).toBeGreaterThan(0);
+    expect(siteJsonLd.name).toBe("Anatomy, exploded");
   });
 
   it("serialises with < escaped, so a value cannot close the script tag", () => {

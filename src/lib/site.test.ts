@@ -3,7 +3,7 @@ import { metadata as layout } from "@/app/layout";
 import { metadata as body } from "@/app/body/page";
 import { metadata as brain } from "@/app/brain/page";
 import { metadata as home } from "@/app/page";
-import { OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, pageMetadata, shareTitle } from "./site";
+import { OG_IMAGE, PAGE_PATHS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, pageMetadata, shareTitle } from "./site";
 
 // next/font only works inside Next's compiler; the layout's metadata does not need it.
 vi.mock("next/font/google", () => ({ Cormorant_Garamond: () => ({ variable: "" }), EB_Garamond: () => ({ variable: "" }) }));
@@ -15,6 +15,10 @@ const routes = [
 ];
 
 describe("site", () => {
+  it("checks the metadata of every page the sitemap lists", () => {
+    expect(routes.map((r) => r.path).sort()).toEqual([...PAGE_PATHS].sort());
+  });
+
   it("SITE_URL is the https custom domain", () => {
     expect(SITE_URL).toBe("https://anatomy.badcodes.dev");
     expect(String(layout.metadataBase)).toBe(`${SITE_URL}/`);

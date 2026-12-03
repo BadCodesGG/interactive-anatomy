@@ -30,7 +30,7 @@ A feature is three files plus a route.
 1. Export a GLB with one uniquely named node per part (`[A-Za-z0-9_-]` only) and compress it with the safe flags in the README. Name it `<feature>.<content hash>.glb`. `npm run fixture` shows the pattern: hash the bytes, write the file, update the sidecar.
 2. Copy `src/data/fixture.sidecar.json` and `fixture.copy.ts` and fill them in.
 3. Copy `src/app/brain/page.tsx` into the feature's route and point it at the new sidecar and copy book. It renders through `FeatureLayout` (`src/components/feature-layout.tsx`), which mounts the shared `src/app/stage-client.tsx` and `stage.tsx`. The page is a Server Component: the headline, text and `<PartList>` render into the HTML, so the route works with JavaScript off. Only the canvas is lazy.
-4. Add the route to `ROUTES` in `scripts/check-stage.mjs`.
+4. Add the route to `ROUTES` in `scripts/check-stage.mjs`, and to `PAGE_PATHS` in `src/lib/site.ts`, which feeds `sitemap.xml` (`src/app/seo.test.ts` fails while a `page.tsx` is missing from it).
 
 The fixture model and its sidecar are not routed (`/fixture` answers 404), but they stay because the engine's `loader.test.ts` reads them.
 
