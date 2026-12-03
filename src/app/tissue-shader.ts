@@ -242,13 +242,17 @@ const RIM = /* glsl */ `
 }
 `;
 
-/** The diffuse term of three's direct light, replaced by a wrapped and tinted one. Null if three's chunk no longer has the line. */
+/**
+ * The diffuse term of three's direct light, replaced by a wrapped and tinted one. Null if three's chunk no longer has the line.
+ * three (r187) picks `diffuseBRDF` just above the line: Lambert, or EON when a material sets `diffuseRoughness`. The wrapped
+ * light goes through the same BRDF, so the patch keeps three's choice.
+ */
 export function patchLights(chunk: string): string | null {
-  const diffuse = "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution ) * ( 1.0 - F );";
+  const diffuse = "reflectedLight.directDiffuse += irradiance * diffuseBRDF * ( 1.0 - F );";
   if (!chunk.includes(diffuse)) return null;
   const wrapped = `
 	vec3 aSss = directLight.color * ( saturate( ( dot( geometryNormal, directLight.direction ) + uSssWrap ) / ( 1.0 + uSssWrap ) ) - dotNL ) * uSssTint;
-	reflectedLight.directDiffuse += ( irradiance + aSss ) * BRDF_Lambert( material.diffuseContribution ) * ( 1.0 - F );`;
+	reflectedLight.directDiffuse += ( irradiance + aSss ) * diffuseBRDF * ( 1.0 - F );`;
   return `uniform float uSssWrap;\nuniform vec3 uSssTint;\n${chunk.replace(diffuse, wrapped)}`;
 }
 
