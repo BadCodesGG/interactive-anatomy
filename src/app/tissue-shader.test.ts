@@ -12,8 +12,10 @@ describe("patchLights", () => {
     const patched = patchLights(ShaderChunk.lights_physical_pars_fragment);
     expect(patched).not.toBeNull();
     expect(patched).toContain("uniform float uSssWrap;");
-    expect(patched).toContain("aSss");
-    expect(patched).not.toContain("reflectedLight.directDiffuse += irradiance * BRDF_Lambert");
+    expect(patched).toContain("reflectedLight.directDiffuse += ( irradiance + aSss ) * diffuseBRDF * ( 1.0 - F );");
+    expect(patched).not.toContain("reflectedLight.directDiffuse += irradiance * diffuseBRDF");
+    // three's own BRDF choice stays in place: Lambert unless the material sets diffuseRoughness.
+    expect(patched).toContain("vec3 diffuseBRDF = BRDF_Lambert( material.diffuseContribution );");
   });
 
   it("answers null when three's chunk no longer has the line, so a three upgrade fails loudly", () => {

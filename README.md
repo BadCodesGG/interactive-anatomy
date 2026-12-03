@@ -45,7 +45,7 @@ src/components/       Part list, part sheet, tour panel, layout and the footer c
 
 ## Running it
 
-Node 22 or 24.
+Node 22 (22.13 or later) or 24.
 
 ```bash
 git clone https://github.com/BadCodesGG/interactive-anatomy.git

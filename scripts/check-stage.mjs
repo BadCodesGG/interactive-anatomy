@@ -50,7 +50,7 @@ const STAGE_MARKERS = [
   "KHR_materials_emissive_strength", // GLTFLoader
   "MeshoptDecoder", // three's Meshopt decoder
 ];
-// R3F 9.8 constructs a THREE.Clock, which three 0.186 deprecates. The only allowed THREE. warning.
+// R3F 9.8 constructs a THREE.Clock, which three 0.187 deprecates. The only allowed THREE. warning.
 const ALLOWED_WARNING = /THREE\.Clock: This module has been deprecated/;
 // The Direct3D shader compiler under ANGLE (Chrome on Windows) notes two things about shaders this app does not own: X4122 in three's
 // PMREM filter (the GGX sampler that prefilters the studio environment) and X3595 in n8ao's occlusion pass. A program log made of
