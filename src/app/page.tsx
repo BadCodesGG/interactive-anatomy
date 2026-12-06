@@ -2,42 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PosterImage } from "@/components/poster-image";
-import { bodyPartCount } from "@/data/body";
+import { HOME_EYEBROW, HOME_HEADING, HOME_INTRO, HOME_VIEWS } from "@/lib/home-content";
 import { SITE_DESCRIPTION, SITE_TITLE, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({ title: SITE_TITLE, description: SITE_DESCRIPTION, path: "/" });
-
-const VIEWS = [
-  {
-    href: "/brain",
-    title: "Brain",
-    poster: "/posters/brain.png",
-    alt: "The assembled brain model, coloured by region",
-    text: "Fifteen regions, from the lobes of the cortex to the hippocampus and brainstem. Pull them apart and read what each one does.",
-  },
-  {
-    href: "/body",
-    title: "Body",
-    poster: "/posters/body.png",
-    alt: "The assembled body model: skeleton with organs inside",
-    text: `The skeleton, the organs and the lymphoid tissue in ${bodyPartCount} parts, with an age slider from infant to senior.`,
-  },
-];
 
 /** The chooser: two exploded views of the same open anatomy atlas. */
 export default function Page() {
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-10 px-4 py-10 md:px-6 md:py-16">
       <header className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Anatomy, exploded</p>
-        <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-ink md:text-5xl">Take a human apart</h1>
-        <p className="mt-4 text-base text-ink-secondary">
-          Two interactive 3D models built from the open Z-Anatomy atlas. Drag a slider to pull the parts away from each other, pick
-          any part to read what it does, and on the body, scrub through a lifetime.
-        </p>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">{HOME_EYEBROW}</p>
+        <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-ink md:text-5xl">{HOME_HEADING}</h1>
+        <p className="mt-4 text-base text-ink-secondary">{HOME_INTRO}</p>
       </header>
       <ul className="grid gap-6 md:grid-cols-2">
-        {VIEWS.map((v) => (
+        {HOME_VIEWS.map((v) => (
           <li key={v.href}>
             <Link
               href={v.href}

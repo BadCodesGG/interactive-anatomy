@@ -14,7 +14,8 @@ describe("bodyPartCount", () => {
 
   it("is what the pages say, and no page hard-codes a number of parts", () => {
     const body = read("src/app/body/page.tsx");
-    const home = read("src/app/page.tsx");
+    // The chooser renders its card text from home-content.ts, which also feeds llms-full.txt.
+    const home = read("src/app/page.tsx") + read("src/lib/home-content.ts");
     for (const [name, src] of [["body page", body], ["chooser", home]] as const) {
       expect(src, name).toContain("bodyPartCount");
       expect(src, name).not.toMatch(/\b(\d+|thirty-three)\s+parts\b/i);

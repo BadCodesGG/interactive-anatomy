@@ -9,8 +9,6 @@ export const SITE_NAME = "Interactive";
 /** This site's own name: the header link, the home title's lead and the JSON-LD name. */
 export const SITE_BRAND = "Anatomy, exploded";
 
-/** Who built the site, as the footer credits it. */
-export const SITE_AUTHOR = { name: "BadCodes", url: "https://badcodes.dev" } as const;
 
 /**
  * The home page's title. The root page is not run through the layout's template, so it is spelled out.
