@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: { alias: { "@": path.join(root, "src") } },
   test: {
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
-    exclude: ["node_modules", ".next", ".claude/worktrees/**"],
+    exclude: ["node_modules", ".next", ".claude/**"],
     environment: "node",
   },
 });

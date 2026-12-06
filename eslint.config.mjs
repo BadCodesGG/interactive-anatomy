@@ -15,7 +15,7 @@ const eslintConfig = defineConfig([
     // Screenshots written by npm run test:stage.
     ".stage-shots/**",
     // Local tool state, including other checkouts of this repo, each linted from its own root.
-    ".claude/worktrees/**",
+    ".claude/**",
   ]),
 ]);
 
