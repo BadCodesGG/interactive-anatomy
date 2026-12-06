@@ -37,7 +37,7 @@ describe("sitemap", () => {
 });
 
 describe("robots", () => {
-  it("allows everything and points at the sitemap", () => {
+  it("allows everything except the IndexNow target and points at the sitemap", () => {
     const r = robots();
     expect([r.rules].flat()[0]).toEqual({ userAgent: "*", allow: "/", disallow: ["/indexnow/"] });
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
