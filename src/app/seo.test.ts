@@ -39,23 +39,25 @@ describe("sitemap", () => {
 describe("robots", () => {
   it("allows everything and points at the sitemap", () => {
     const r = robots();
-    expect(r.rules).toEqual({ userAgent: "*", allow: "/" });
+    expect([r.rules].flat()[0]).toEqual({ userAgent: "*", allow: "/", disallow: ["/indexnow/"] });
     expect(r.sitemap).toBe(`${SITE_URL}/sitemap.xml`);
   });
 });
 
 describe("JSON-LD", () => {
+  const nodes = (siteJsonLd as unknown as { "@graph": Record<string, unknown>[] })["@graph"];
+
   it("describes the site as a WebApplication with the required fields", () => {
-    expect(siteJsonLd).toMatchObject({
-      "@context": "https://schema.org",
+    expect(nodes.find((n) => n["@type"] === "WebApplication")).toMatchObject({
       "@type": "WebApplication",
       url: SITE_URL,
       description: SITE_DESCRIPTION,
-      author: { "@type": "Organization", name: "BadCodes", url: "https://badcodes.dev" },
+      name: "Anatomy, exploded",
+      author: { "@id": "https://badcodes.dev/#person" },
       applicationCategory: "EducationalApplication",
       operatingSystem: "Any (web browser)",
     });
-    expect(siteJsonLd.name).toBe("Anatomy, exploded");
+    expect(siteJsonLd["@context"]).toBe("https://schema.org");
   });
 
   it("serialises with < escaped, so a value cannot close the script tag", () => {

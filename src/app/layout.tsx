@@ -4,6 +4,7 @@ import Link from "next/link";
 import { changeNotice, credits, educationalDisclaimer, textNotice } from "@/data/credits";
 import { ThemeToggle, themeScript } from "@/engine/explode";
 import { serializeJsonLd, siteJsonLd } from "@/lib/json-ld";
+import { ROOT_URL } from "@/lib/seo-kit";
 import { OG_IMAGE, SITE_BRAND, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -74,9 +75,8 @@ export default function RootLayout({
           <footer className="border-t border-border py-6 text-sm text-ink-tertiary">
             <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 md:flex-row md:items-center md:justify-between md:px-6">
               <p className="shrink-0">
-                Built by{" "}
-                <a href="https://badcodes.dev" className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
-                  badcodes.dev
+                <a href={ROOT_URL} className="text-ink-secondary underline-offset-4 hover:text-accent hover:underline">
+                  Part of badcodes.dev
                 </a>
               </p>
               {credits.length > 0 && (
