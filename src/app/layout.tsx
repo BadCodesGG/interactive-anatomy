@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, EB_Garamond } from "next/font/google";
 import Link from "next/link";
 import { changeNotice, credits, educationalDisclaimer, textNotice } from "@/data/credits";
+import { KidsFrame } from "@/components/kids-frame";
 import { ThemeToggle, themeScript } from "@/engine/explode";
 import { serializeJsonLd, siteJsonLd } from "@/lib/json-ld";
 import { ROOT_URL } from "@/lib/seo-kit";
@@ -57,6 +58,7 @@ export default function RootLayout({
       <head>
         {/* Sets data-theme before first paint, so a dark visitor never sees the light plate flash. */}
         <script dangerouslySetInnerHTML={{ __html: themeScript() }} />
+        <KidsFrame />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(siteJsonLd) }} />
       </head>
       <body className="flex min-h-full flex-col">
